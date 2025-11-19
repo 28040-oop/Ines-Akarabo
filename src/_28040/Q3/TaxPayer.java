@@ -1,0 +1,28 @@
+package _28040.Q3;
+import java.time.LocalDate;
+class Taxpayer extends TaxCategory {
+    private String tin;
+    private String taxpayerName;
+    private String address;
+
+    public Taxpayer(int id, LocalDate createdDate, LocalDate updatedDate, String authorityName, String region, String email, String categoryName, double rate, String code, String tin, String taxpayerName, String address) throws TaxDataException {
+        super(id, createdDate, updatedDate, authorityName, region, email, categoryName, rate, code);
+        if (!tin.matches("\\d{9}")) throw new TaxDataException("TIN must be 9 digits");
+        if (taxpayerName.isEmpty()) throw new TaxDataException("Taxpayer name cannot be empty");
+
+        this.tin = tin;
+        this.taxpayerName = taxpayerName;
+        this.address = address;
+    }
+
+    public String getTin() { return tin; }
+    public String getTaxpayerName() { return taxpayerName; }
+    public String getAddress() { return address; }
+
+
+    public void displayInfo(String studentID) {
+        super.displayInfo(studentID);
+        System.out.println(studentID + " - Taxpayer: " + taxpayerName + ", TIN: " + tin + ", Address: " + address);
+    }
+}
+
